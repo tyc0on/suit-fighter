@@ -445,6 +445,7 @@
   <div id="start-screen">
     <h1>SUIT FIGHTER</h1>
     <div class="subtitle">EXECUTIVE BRAWL</div>
+    <div class="subtitle">ASDW to Move, JKL to Attack, R to Reset</div>
     <div class="vs-display">
       <div class="char-preview">
         <canvas id="char1-preview" width="120" height="160"></canvas>
@@ -560,37 +561,36 @@
       };
 
       // Character 2: Roo Rider (sprites2.png)
-      // Conservative grid approach to avoid any frame overlap
-      // Column spacing ~170px, using 115px wide frames centered in each cell
+      // Grid cells appear to be 168px wide with ~3px border lines
+      // Using 100px wide frames centered at x+35 to avoid both left and right borders
       const CHAR2_FRAMES = {
-        // Row 1 (y=0-185): Idle frames (cols 0-3), Walk (4-7), Jump (8), etc
-        // Using x offset of ~27px to center 115px sprite in 170px cell
-        idle_0: { x: 27, y: 10, w: 115, h: 168, ox: 57, oy: 168 },
-        idle_1: { x: 197, y: 12, w: 115, h: 166, ox: 57, oy: 166 },
-        idle_2: { x: 367, y: 10, w: 115, h: 168, ox: 57, oy: 168 },
-        idle_3: { x: 537, y: 12, w: 115, h: 166, ox: 57, oy: 166 },
-        walk_0: { x: 707, y: 8, w: 115, h: 170, ox: 57, oy: 170 },
-        walk_1: { x: 877, y: 10, w: 115, h: 168, ox: 57, oy: 168 },
-        walk_2: { x: 1047, y: 8, w: 115, h: 170, ox: 57, oy: 170 },
-        walk_3: { x: 1217, y: 10, w: 115, h: 168, ox: 57, oy: 168 },
-        jump_0: { x: 1387, y: 5, w: 115, h: 175, ox: 57, oy: 175 },
-        // Row 2 (y=188-375): Attack and hit frames  
-        punch_0: { x: 27, y: 195, w: 115, h: 170, ox: 57, oy: 170 },
-        punch_1: { x: 197, y: 192, w: 125, h: 173, ox: 62, oy: 173 },
-        punch_2: { x: 367, y: 195, w: 115, h: 170, ox: 57, oy: 170 },
-        kick_0: { x: 537, y: 192, w: 115, h: 173, ox: 57, oy: 173 },
-        kick_1: { x: 707, y: 188, w: 130, h: 177, ox: 65, oy: 177 },
-        kick_2: { x: 877, y: 190, w: 120, h: 175, ox: 60, oy: 175 },
-        hit_0: { x: 1047, y: 198, w: 115, h: 167, ox: 57, oy: 167 },
-        hit_1: { x: 1217, y: 200, w: 115, h: 165, ox: 57, oy: 165 },
-        ko_0: { x: 1387, y: 218, w: 125, h: 147, ox: 62, oy: 147 },
-        ko_1: { x: 1557, y: 238, w: 140, h: 127, ox: 70, oy: 127 },
-        // Row 3 (y=378-565): Special and victory
-        special_0: { x: 27, y: 385, w: 115, h: 178, ox: 57, oy: 178 },
-        special_1: { x: 197, y: 380, w: 130, h: 183, ox: 65, oy: 183 },
-        special_2: { x: 367, y: 382, w: 120, h: 181, ox: 60, oy: 181 },
-        victory_0: { x: 537, y: 388, w: 115, h: 175, ox: 57, oy: 175 },
-        block_0: { x: 707, y: 390, w: 115, h: 173, ox: 57, oy: 173 },
+        // Row 1: Idle (0-3), Walk (4-7), Jump (8) 
+        idle_0: { x: 38, y: 12, w: 100, h: 166, ox: 50, oy: 166 },
+        idle_1: { x: 206, y: 14, w: 100, h: 164, ox: 50, oy: 164 },
+        idle_2: { x: 374, y: 12, w: 100, h: 166, ox: 50, oy: 166 },
+        idle_3: { x: 542, y: 14, w: 100, h: 164, ox: 50, oy: 164 },
+        walk_0: { x: 710, y: 10, w: 100, h: 168, ox: 50, oy: 168 },
+        walk_1: { x: 878, y: 12, w: 100, h: 166, ox: 50, oy: 166 },
+        walk_2: { x: 1046, y: 10, w: 100, h: 168, ox: 50, oy: 168 },
+        walk_3: { x: 1214, y: 12, w: 100, h: 166, ox: 50, oy: 166 },
+        jump_0: { x: 1382, y: 7, w: 100, h: 173, ox: 50, oy: 173 },
+        // Row 2: Punch (0-2), Kick (3-5), Hit (6-7), KO (8-9)
+        punch_0: { x: 38, y: 195, w: 100, h: 168, ox: 50, oy: 168 },
+        punch_1: { x: 206, y: 192, w: 110, h: 171, ox: 55, oy: 171 },
+        punch_2: { x: 374, y: 195, w: 100, h: 168, ox: 50, oy: 168 },
+        kick_0: { x: 542, y: 192, w: 100, h: 171, ox: 50, oy: 171 },
+        kick_1: { x: 710, y: 188, w: 115, h: 175, ox: 57, oy: 175 },
+        kick_2: { x: 878, y: 190, w: 105, h: 173, ox: 52, oy: 173 },
+        hit_0: { x: 1046, y: 198, w: 100, h: 165, ox: 50, oy: 165 },
+        hit_1: { x: 1214, y: 200, w: 100, h: 163, ox: 50, oy: 163 },
+        ko_0: { x: 1382, y: 220, w: 110, h: 145, ox: 55, oy: 145 },
+        ko_1: { x: 1550, y: 240, w: 120, h: 125, ox: 60, oy: 125 },
+        // Row 3: Special (0-2), Victory (3), Block (4)
+        special_0: { x: 38, y: 387, w: 100, h: 176, ox: 50, oy: 176 },
+        special_1: { x: 206, y: 382, w: 115, h: 181, ox: 57, oy: 181 },
+        special_2: { x: 374, y: 384, w: 105, h: 179, ox: 52, oy: 179 },
+        victory_0: { x: 542, y: 390, w: 100, h: 173, ox: 50, oy: 173 },
+        block_0: { x: 710, y: 392, w: 100, h: 171, ox: 50, oy: 171 },
       };
 
       // Animation definitions (same structure for both characters)
